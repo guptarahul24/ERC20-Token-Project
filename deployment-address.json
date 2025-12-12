@@ -1,0 +1,10 @@
+{
+  "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "network": "localhost",
+  "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "tokenName": "MyToken",
+  "tokenSymbol": "MTK",
+  "tokenDecimals": 18,
+  "initialSupply": 1000,
+  "deployedAt": "2025-12-11T12:13:30.626Z"
+}
