@@ -13,9 +13,14 @@ export default function App() {
   const [error, setError] = useState("");
 
 
+
   const TOKEN_ADDRESSES = {
-    localhost: "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    localhost: import.meta.env.VITE_CONTRACT_ADDRESS_LOCALHOST || "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    sepolia: import.meta.env.VITE_CONTRACT_ADDRESS_SEPOLIA,
+    goerli: import.meta.env.VITE_CONTRACT_ADDRESS_GOERLI,
+    mainnet: import.meta.env.VITE_CONTRACT_ADDRESS_MAINNET,
   };
+
 
   const getTokenAddress = async () => {
     if (!window.ethereum) return null;
@@ -23,6 +28,13 @@ export default function App() {
       const network = await window.ethereum.request({ method: 'eth_chainId' });
       const networkName = getNetworkName(network);
 
+      // Check environment variable first
+      const envAddress = TOKEN_ADDRESSES[networkName];
+      if (envAddress && envAddress !== "0x0000000000000000000000000000000000000000") {
+        return envAddress;
+      }
+
+      // Fallback to localhost deployment file
       if (networkName === 'localhost') {
         try {
           const response = await fetch('/deployment-address.json');
@@ -34,6 +46,7 @@ export default function App() {
           console.log('Deployment file not found, using fallback address');
         }
       }
+      
       return TOKEN_ADDRESSES[networkName] || null;
     } catch (error) {
       console.error('Error getting token address:', error);
